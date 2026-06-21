@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Progress - FitTrack Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .inner-glow {
+            box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#ffb95f",
+                        "on-secondary-fixed-variant": "#005321",
+                        "on-surface-variant": "#c7c4d8",
+                        "secondary": "#4ae176",
+                        "surface-container": "#122131",
+                        "surface-container-highest": "#273647",
+                        "on-secondary-fixed": "#002109",
+                        "primary": "#c3c0ff",
+                        "on-primary-fixed": "#0f0069",
+                        "primary-fixed": "#e2dfff",
+                        "on-tertiary-container": "#ffd4a4",
+                        "inverse-surface": "#d4e4fa",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "tertiary-fixed": "#ffddb8",
+                        "tertiary-container": "#885500",
+                        "surface-container-low": "#0d1c2d",
+                        "surface-dim": "#051424",
+                        "surface-variant": "#273647",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-tint": "#c3c0ff",
+                        "on-secondary": "#003915",
+                        "outline": "#918fa1",
+                        "on-primary": "#1d00a5",
+                        "primary-container": "#4f46e5",
+                        "inverse-on-surface": "#233143",
+                        "surface-container-lowest": "#010f1f",
+                        "secondary-fixed": "#6bff8f",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "outline-variant": "#464555",
+                        "surface": "#051424",
+                        "error": "#ffb4ab",
+                        "on-secondary-container": "#004119",
+                        "on-primary-container": "#dad7ff",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "inverse-primary": "#4d44e3",
+                        "on-surface": "#d4e4fa",
+                        "background": "#051424",
+                        "on-error-container": "#ffdad6",
+                        "on-error": "#690005",
+                        "secondary-container": "#00b954",
+                        "surface-bright": "#2c3a4c",
+                        "on-tertiary": "#472a00",
+                        "secondary-fixed-dim": "#4ae176",
+                        "on-background": "#d4e4fa",
+                        "surface-container-high": "#1c2b3c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "24px": "24px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sm": "8px",
+                        "base": "8px",
+                        "2xl": "48px",
+                        "gutter": "12px",
+                        "xl": "32px",
+                        "container-margin": "20px",
+                        "lg": "24px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "stats-num": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "stats-num": ["24px", {"lineHeight": "24px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md bg-surface-container-low/50 border-b border-outline-variant/20 flex justify-between items-center px-container-margin py-sm">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-primary/30">
+<img class="w-full h-full object-cover" data-alt="A professional, high-definition portrait of a fit athlete in a dark gym environment. The lighting is dramatic and moody, highlighting muscle definition with soft purple and blue ambient rim lighting. The style is modern, cinematic, and aligned with a high-end fitness application aesthetic, using a deep navy and indigo color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcHsnWaFUiUM74hmaOgTcFONPmKM2nBHuOxtgm1i1piimItQYk_dov5UU7zjWj11zthC5tSatfKRE76KbH0jn2WnIzag6yYbQUboU1EfjeabhRe9V-s6rpqPYVgQIdh_S4o-_Zjx7NIupLMaTRfYt_8kWGHrFx8wloOsbNEzP2YY6gmmpZb-BqPSe05oHygTyRtmBpaCWVeS7c-6n0czTmfTwyuJ3U8MG5SoQ_M0bjwrO9_UMy8-In8oO2YhMUVajYGqecKnOkxXeb"/>
+</div>
+<span class="font-display-lg text-headline-md-mobile tracking-tighter text-primary dark:text-primary-fixed">FitTrack Pro</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-highest/50 transition-colors active:opacity-80 active:scale-95">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">notifications</span>
+</button>
+</header>
+<main class="pt-24 px-container-margin max-w-5xl mx-auto">
+<!-- Title Section -->
+<section class="mb-lg">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">Your Progress</h1>
+<p class="text-on-surface-variant font-body-md mt-xs">Visualizing your journey to peak performance.</p>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Weight Tracking Card (Large) -->
+<div class="md:col-span-8 glass-card rounded-24px p-lg flex flex-col gap-md">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-primary">Weight Tracking</h3>
+<div class="flex gap-sm">
+<span class="bg-primary-container text-on-primary-container px-sm py-xs rounded-full font-label-md text-label-md">Current: 178 lbs</span>
+</div>
+</div>
+<!-- Dynamic SVG Chart Placeholder -->
+<div class="w-full h-48 relative mt-md">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 400 150">
+<defs>
+<lineargradient id="chartGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#c3c0ff" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#c3c0ff" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line stroke="#334155" stroke-dasharray="4" x1="0" x2="400" y1="0" y2="0"></line>
+<line stroke="#334155" stroke-dasharray="4" x1="0" x2="400" y1="50" y2="50"></line>
+<line stroke="#334155" stroke-dasharray="4" x1="0" x2="400" y1="100" y2="100"></line>
+<!-- Path -->
+<path d="M0,120 Q50,110 100,105 T200,80 T300,75 T400,60" fill="none" stroke="#4f46e5" stroke-linecap="round" stroke-width="3"></path>
+<path d="M0,120 Q50,110 100,105 T200,80 T300,75 T400,60 V150 H0 Z" fill="url(#chartGradient)"></path>
+<!-- Points -->
+<circle cx="100" cy="105" fill="#c3c0ff" r="4"></circle>
+<circle cx="200" cy="80" fill="#c3c0ff" r="4"></circle>
+<circle cx="300" cy="75" fill="#c3c0ff" r="4"></circle>
+<circle cx="400" cy="60" fill="#4f46e5" r="6" stroke="#c3c0ff" stroke-width="2"></circle>
+</svg>
+<div class="flex justify-between mt-sm text-on-surface-variant font-label-md text-label-md">
+<span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+</div>
+</div>
+</div>
+<!-- Monthly Workouts (Small/Tall) -->
+<div class="md:col-span-4 glass-card rounded-24px p-lg flex flex-col gap-md">
+<h3 class="font-headline-md text-headline-md text-secondary">Workouts</h3>
+<div class="flex-grow flex items-end justify-between gap-sm h-40 pt-md">
+<div class="flex flex-col items-center gap-sm w-full">
+<div class="w-full bg-surface-container-highest rounded-t-full h-12"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">M1</span>
+</div>
+<div class="flex flex-col items-center gap-sm w-full">
+<div class="w-full bg-secondary-container rounded-t-full h-24"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">M2</span>
+</div>
+<div class="flex flex-col items-center gap-sm w-full">
+<div class="w-full bg-surface-container-highest rounded-t-full h-16"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">M3</span>
+</div>
+<div class="flex flex-col items-center gap-sm w-full">
+<div class="w-full bg-secondary-fixed rounded-t-full h-32 relative inner-glow">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-secondary font-stats-num text-stats-num">22</div>
+</div>
+<span class="font-label-md text-label-md text-secondary font-bold">DEC</span>
+</div>
+</div>
+<p class="font-label-md text-label-md text-center text-on-surface-variant">+15% vs last month</p>
+</div>
+<!-- Body Measurements Section -->
+<div class="md:col-span-12">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Body Measurements</h3>
+<button class="flex items-center gap-xs px-md py-sm rounded-xl bg-surface-container-highest hover:bg-surface-variant transition-colors text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm">edit</span>
+                        Edit
+                    </button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+<!-- Chest -->
+<div class="glass-card rounded-24px p-md flex items-center justify-between group hover:border-primary/50 transition-all">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">straighten</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Chest</p>
+<p class="font-stats-num text-stats-num text-on-surface">104 <span class="text-label-md text-on-surface-variant font-normal">cm</span></p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary opacity-0 group-hover:opacity-100 transition-opacity">trending_down</span>
+</div>
+<!-- Waist -->
+<div class="glass-card rounded-24px p-md flex items-center justify-between group hover:border-primary/50 transition-all">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">accessibility_new</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Waist</p>
+<p class="font-stats-num text-stats-num text-on-surface">82 <span class="text-label-md text-on-surface-variant font-normal">cm</span></p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary opacity-0 group-hover:opacity-100 transition-opacity">trending_down</span>
+</div>
+<!-- Hips -->
+<div class="glass-card rounded-24px p-md flex items-center justify-between group hover:border-primary/50 transition-all">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">boy</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Hips</p>
+<p class="font-stats-num text-stats-num text-on-surface">96 <span class="text-label-md text-on-surface-variant font-normal">cm</span></p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">remove</span>
+</div>
+</div>
+</div>
+<!-- Personal Records Section -->
+<div class="md:col-span-12">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Personal Records</h3>
+<div class="flex overflow-x-auto no-scrollbar gap-md pb-md">
+<!-- Bench Press -->
+<div class="min-w-[280px] glass-card rounded-24px overflow-hidden flex flex-col relative">
+<div class="absolute top-4 right-4 text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+</div>
+<div class="h-32 bg-surface-container-highest flex items-center justify-center">
+<img class="w-full h-full object-cover opacity-50" data-alt="A close-up action shot of a high-end chrome barbell with Olympic weights being lifted. The background is a dark, sleek industrial gym with deep blue and indigo lighting. Shadows are sharp and highlights are crisp, conveying a sense of intense physical performance and data-driven training." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgeuZIYVc9C328dlFb0FtGDBX8Ngp2-58qKd_qEqZqB231uUqjuBibjKyaDX2bRGoQH1YbxyRGSUvau8Sgv7oDDTP-n5E4Jv_kWbGaXEj-fiBkeRIJ2QKukT6fShYzyfv4g7ebVZBVYwW2HkCBECSZJDfovk6M_dFXvfIo9h84cnLGyOz_C-T8mJ7ino3EPZo7znBLpswINiP0B4qrjjYdtozHX9nYKtuJhiAVQXW89kwWN9mMR2-02G2nVSliN3ivQAYHNu6EOo02"/>
+</div>
+<div class="p-md">
+<p class="font-label-md text-label-md text-primary">Bench Press</p>
+<div class="flex items-end gap-xs mt-xs">
+<span class="font-stats-num text-stats-num text-on-surface">225</span>
+<span class="text-on-surface-variant font-label-md text-label-md mb-1">lbs</span>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md mt-sm">Achieved Dec 12, 2023</p>
+</div>
+</div>
+<!-- Squat -->
+<div class="min-w-[280px] glass-card rounded-24px overflow-hidden flex flex-col relative">
+<div class="absolute top-4 right-4 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<div class="h-32 bg-surface-container-highest flex items-center justify-center">
+<img class="w-full h-full object-cover opacity-50" data-alt="A focused perspective of an athlete's powerful leg muscles and lifting shoes on a wooden gym floor. Cool blue ambient light casts long shadows against dark slate walls. The image is minimalist yet intense, capturing the peak of a squat movement in a professional studio photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDnQ03TctXZT67-cAI9eD6hTdS2t4qKl7L06gdSjrvi2ffxyj-woK4XrqZn1XiOyCqGg_zRORyR1x0mLsjXn7hJKcfI_WkyLkwLSu3zAud9pOoEUzq5l2lrWK4EHXuCRQx94ymmEGTEXPFBVrWKMO3dsOb9uf_5mkRwTBIXfazJQLAJRE8pRRneNUdL45a-rcVGiy5xlq_pNmQXRs0abI_2AQQFt62QA5_AMVVVIWxSbjl5eibrkpdjwBvNezMPZQNGqC3KmX_IQGR"/>
+</div>
+<div class="p-md">
+<p class="font-label-md text-label-md text-primary">Squat</p>
+<div class="flex items-end gap-xs mt-xs">
+<span class="font-stats-num text-stats-num text-on-surface">315</span>
+<span class="text-on-surface-variant font-label-md text-label-md mb-1">lbs</span>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md mt-sm">Achieved Nov 28, 2023</p>
+</div>
+</div>
+<!-- Deadlift -->
+<div class="min-w-[280px] glass-card rounded-24px overflow-hidden flex flex-col relative">
+<div class="absolute top-4 right-4 text-on-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">trophy</span>
+</div>
+<div class="h-32 bg-surface-container-highest flex items-center justify-center">
+<img class="w-full h-full object-cover opacity-50" data-alt="Macro photography of chalk-covered hands gripping a heavy steel barbell. The lighting is low-key, with dramatic highlights highlighting the texture of the chalk and the knurling of the bar. Vibrant indigo and emerald green accent lights give the scene a futuristic, high-performance energy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvtfYLXyT2CyCmv1geUCE_-03YcG2WzWZwYp3zHC4C6A2RICnq1P7DbkArF6Hc5NwnhjPyiB9VDTq2AXjcs86cawvZK4Rp20hX3R8dPLo-9Z-iofapj9STvZEc8vwYfDNtzNUWS4bU-BcmG8VACnEE8tiL825MuJGRK4aC9GN4FcamNVra5ke_n-fwo0yV0N5NlX71M8jgqoeFQlYd7kerAeZ3uT8v-SEDHtVAOtF5OoaR0EQlxEJnPT176prAUuMECiALWeojWKEe"/>
+</div>
+<div class="p-md">
+<p class="font-label-md text-label-md text-primary">Deadlift</p>
+<div class="flex items-end gap-xs mt-xs">
+<span class="font-stats-num text-stats-num text-on-surface">405</span>
+<span class="text-on-surface-variant font-label-md text-label-md mb-1">lbs</span>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md mt-sm">Achieved Oct 15, 2023</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface/90 dark:bg-surface/90 backdrop-blur-xl rounded-t-xl shadow-2xl border-t border-outline-variant/10 flex justify-around items-center px-xs pt-sm pb-safe h-20">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed-dim transition-colors group" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed-dim transition-colors group" href="#">
+<span class="material-symbols-outlined">fitness_center</span>
+<span class="font-label-md text-label-md">Workouts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed font-bold scale-110 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-label-md text-label-md">Progress</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed-dim transition-colors group" href="#">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="font-label-md text-label-md">Nutrition</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed-dim transition-colors group" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for PR cards
+        document.querySelectorAll('.min-w-\\[280px\\]').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+                card.style.transition = 'all 0.3s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>
