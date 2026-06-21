@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>FitTrack Pro - Exercise Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .modal-enter {
+            animation: modalFadeIn 0.3s ease-out forwards;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#ffb95f",
+                        "on-secondary-fixed-variant": "#005321",
+                        "on-surface-variant": "#c7c4d8",
+                        "secondary": "#4ae176",
+                        "surface-container": "#122131",
+                        "surface-container-highest": "#273647",
+                        "on-secondary-fixed": "#002109",
+                        "primary": "#c3c0ff",
+                        "on-primary-fixed": "#0f0069",
+                        "primary-fixed": "#e2dfff",
+                        "on-tertiary-container": "#ffd4a4",
+                        "inverse-surface": "#d4e4fa",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "tertiary-fixed": "#ffddb8",
+                        "tertiary-container": "#885500",
+                        "surface-container-low": "#0d1c2d",
+                        "surface-dim": "#051424",
+                        "surface-variant": "#273647",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-tint": "#c3c0ff",
+                        "on-secondary": "#003915",
+                        "outline": "#918fa1",
+                        "on-primary": "#1d00a5",
+                        "primary-container": "#4f46e5",
+                        "inverse-on-surface": "#233143",
+                        "surface-container-lowest": "#010f1f",
+                        "secondary-fixed": "#6bff8f",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "outline-variant": "#464555",
+                        "surface": "#051424",
+                        "error": "#ffb4ab",
+                        "on-secondary-container": "#004119",
+                        "on-primary-container": "#dad7ff",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "inverse-primary": "#4d44e3",
+                        "on-surface": "#d4e4fa",
+                        "background": "#051424",
+                        "on-error-container": "#ffdad6",
+                        "on-error": "#690005",
+                        "secondary-container": "#00b954",
+                        "surface-bright": "#2c3a4c",
+                        "on-tertiary": "#472a00",
+                        "secondary-fixed-dim": "#4ae176",
+                        "on-background": "#d4e4fa",
+                        "surface-container-high": "#1c2b3c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sm": "8px",
+                        "base": "8px",
+                        "2xl": "48px",
+                        "gutter": "12px",
+                        "xl": "32px",
+                        "container-margin": "20px",
+                        "lg": "24px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "stats-num": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "stats-num": ["24px", {"lineHeight": "24px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/30 min-h-screen pb-32">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md bg-surface-container-low/50 border-b border-outline-variant/20 flex justify-between items-center px-container-margin py-sm">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional close-up portrait of a fit individual with a focused expression, set against a dark, moody gym background with blue and violet ambient lighting. The style is ultra-high definition, professional photography with a shallow depth of field, emphasizing the high-performance persona of FitTrack Pro. The lighting is dramatic, highlighting facial features with a cool-toned rim light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlnpT6q-je6cdxkfWU7CTw7dltPbtw9EaS6RgGoMd1aHXYxsR-7w46QlLCXc5UCZT-vOjrKrE4hjNy1yKKRo1HAyUOQ1tGd4N7MGSBi4Il96T39J-DM1BrMGfwGD4oK4sZisHjgFZ2Nfl4un1VeogM7n_aYKgUa3u3mn8KpNHQl9SjuWXLd1o50PXnQooTJi3cKJxODk_VGHsd5qrmhWmfDb0dfu4Z9rSbBxFGOoRs6D1Tykxjbr6Js8BoIfiFXKyEglbmg6kHrOtP"/>
+</div>
+<h1 class="font-display-lg text-headline-md-mobile tracking-tighter text-primary dark:text-primary-fixed">FitTrack Pro</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-highest/50 transition-colors active:opacity-80 active:scale-95">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">notifications</span>
+</button>
+</header>
+<main class="pt-24 px-container-margin">
+<!-- Search & Filter Section -->
+<div class="flex gap-sm mb-lg">
+<div class="relative flex-grow group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full h-12 bg-surface-container/50 border-1.5 border-outline-variant/30 rounded-xl pl-12 pr-4 focus:ring-0 focus:border-primary-container transition-all placeholder:text-on-surface-variant/50" placeholder="Search exercises..." type="text"/>
+</div>
+<button class="w-12 h-12 flex items-center justify-center glass-card rounded-xl text-on-surface-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+<!-- Categories Chips (Horizontal Scroll) -->
+<div class="flex gap-sm overflow-x-auto hide-scrollbar mb-lg -mx-container-margin px-container-margin">
+<button class="whitespace-nowrap px-lg py-sm bg-primary-container text-on-primary-container font-label-md text-label-md rounded-full shadow-lg shadow-primary-container/20">All</button>
+<button class="whitespace-nowrap px-lg py-sm glass-card text-on-surface-variant font-label-md text-label-md rounded-full hover:bg-surface-container-highest/50 transition-colors">Chest</button>
+<button class="whitespace-nowrap px-lg py-sm glass-card text-on-surface-variant font-label-md text-label-md rounded-full hover:bg-surface-container-highest/50 transition-colors">Back</button>
+<button class="whitespace-nowrap px-lg py-sm glass-card text-on-surface-variant font-label-md text-label-md rounded-full hover:bg-surface-container-highest/50 transition-colors">Shoulders</button>
+<button class="whitespace-nowrap px-lg py-sm glass-card text-on-surface-variant font-label-md text-label-md rounded-full hover:bg-surface-container-highest/50 transition-colors">Legs</button>
+<button class="whitespace-nowrap px-lg py-sm glass-card text-on-surface-variant font-label-md text-label-md rounded-full hover:bg-surface-container-highest/50 transition-colors">Biceps</button>
+<button class="whitespace-nowrap px-lg py-sm glass-card text-on-surface-variant font-label-md text-label-md rounded-full hover:bg-surface-container-highest/50 transition-colors">Triceps</button>
+<button class="whitespace-nowrap px-lg py-sm glass-card text-on-surface-variant font-label-md text-label-md rounded-full hover:bg-surface-container-highest/50 transition-colors">Abs</button>
+<button class="whitespace-nowrap px-lg py-sm glass-card text-on-surface-variant font-label-md text-label-md rounded-full hover:bg-surface-container-highest/50 transition-colors">Cardio</button>
+</div>
+<!-- Exercise Grid -->
+<div class="grid grid-cols-2 gap-md">
+<!-- Exercise Card 1 -->
+<div class="group relative aspect-[3/4] rounded-[24px] overflow-hidden cursor-pointer active:scale-[0.98] transition-transform" onclick="openModal('Barbell Bench Press', 'Chest', 'Barbell, Bench', 'Keep your feet flat on the floor, grip the bar slightly wider than shoulder-width. Lower the bar to mid-chest and press back up.')">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A dynamic shot of a muscular athlete performing a barbell bench press in a high-end, dark industrial gym. The lighting is cinematic with sharp highlights on the muscles and deep shadows. The atmosphere is intense, with a slight blue and indigo glow reflecting off the steel plates. Professional sports photography style, 8k resolution." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAhapJBP5fea8hDvn4y014TUF-DveBGVVxyYsMDkUStZSI94hkGWmWFdSmLU5mBz5cgfeUP_uXnxFDZdL4-hgZgfmNOKdqqmgosrs9Pm-mJ-t7J5l41KbsTE5yM08k2KeZXqGnthAjTY23ViNtG00L5GxPJEIotUtoUn0sF0oYmChtMrvuFBUduR0ws0SbJ9ovLILrbf25SPYWyJYuHm69O6Z4XrAe4pJpRQbDMbQxUit2B5f517WWqiFzxCOGbCVnc1od0niZjSHlh')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/40 to-transparent"></div>
+<div class="absolute bottom-0 p-md w-full">
+<span class="inline-block px-sm py-1 bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-wider rounded mb-1 backdrop-blur-sm">Chest</span>
+<h3 class="font-headline-md text-[18px] leading-tight text-on-surface">Barbell Bench Press</h3>
+</div>
+</div>
+<!-- Exercise Card 2 -->
+<div class="group relative aspect-[3/4] rounded-[24px] overflow-hidden cursor-pointer active:scale-[0.98] transition-transform" onclick="openModal('Deadlift', 'Back', 'Barbell', 'Stand with feet hip-width apart. Hinge at hips to grip bar. Keeping back flat, stand up by extending hips and knees.')">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A focused close-up of heavy iron weight plates on a barbell resting on a gym floor, with a powerful athlete's hands gripping the knurling. The scene is set in a premium obsidian-themed gym with moody lighting and a sense of raw power. High-contrast lighting captures the texture of the metal and chalk dust in the air. Professional athletic aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD17Jjn4tloqnpofxQ8SZdAJCymTzzAyX_JnHgIAhuXMPFqjQ9ld4HIWhZ7KN4rnjfO-1z1cZwd85TxZ-MFDIFLFzkG8FB5BmtM-RoRKN7OFgYthvHLj-fe5gYZJypWmTByxvVtys0TiCPut4JaNawJZRv6EnKGFVnzKEmFqAHmXtTnmUIRQc41DJinHgf1qyVAfZej1kkHeBxVIJeW_RrbS9f-sofoCXWaVw02opZlBNUeudBhuVPLJhVCk7lTgYv8-RyMyGkdizAz')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/40 to-transparent"></div>
+<div class="absolute bottom-0 p-md w-full">
+<span class="inline-block px-sm py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold uppercase tracking-wider rounded mb-1 backdrop-blur-sm">Back</span>
+<h3 class="font-headline-md text-[18px] leading-tight text-on-surface">Deadlift</h3>
+</div>
+</div>
+<!-- Exercise Card 3 -->
+<div class="group relative aspect-[3/4] rounded-[24px] overflow-hidden cursor-pointer active:scale-[0.98] transition-transform" onclick="openModal('Overhead Press', 'Shoulders', 'Dumbbells', 'Sit or stand with dumbbells at shoulder height. Press them overhead until arms are locked out. Control the descent.')">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="An athlete in mid-motion performing an overhead dumbbell press. The camera angle is low, looking up to emphasize strength. The background is a sleek, modern fitness studio with dark slate walls and vibrant neon accents of violet and indigo. The lighting is sharp and directional, highlighting the shoulder musculature. Modern high-performance fitness style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD1X7H0BJfU1P5yKCPNQPO3U7Bh4lIEeMv6X-sGbB_1Zgh60hNhRRjj620f0G5GoAQmmbsxSbcKRjgBSRdyNlg1c-Msm257ZgWI_9fORmPqscY6qARoYmjmSUh1JSDvdIaGYkWdgf5eaCbaluWovskSWrBrEUeggtD4tZPskB6p69aIBnqOziuSyPqb3vJjD5OPOVDHFc8HWIu4AqnBDa66oRpOLubZ3StDTSnHlXskNJyhs8vI6YSsCV1jR2HeJlSNZ0t21OM-8nO_')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/40 to-transparent"></div>
+<div class="absolute bottom-0 p-md w-full">
+<span class="inline-block px-sm py-1 bg-secondary/20 text-secondary text-[10px] font-bold uppercase tracking-wider rounded mb-1 backdrop-blur-sm">Shoulders</span>
+<h3 class="font-headline-md text-[18px] leading-tight text-on-surface">Overhead Press</h3>
+</div>
+</div>
+<!-- Exercise Card 4 -->
+<div class="group relative aspect-[3/4] rounded-[24px] overflow-hidden cursor-pointer active:scale-[0.98] transition-transform" onclick="openModal('Barbell Squat', 'Legs', 'Barbell, Rack', 'Position bar on traps. Squat down by sitting back into hips until thighs are parallel to floor. Drive back up through heels.')">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A back view of a weightlifter performing a heavy back squat in a professional powerlifting facility. The rack is matte black, and the lighting is dramatic top-down, creating high-contrast shadows. The color palette is deep slate, primary indigo, and vibrant green accents. The image conveys discipline and precision. Ultra-sharp focus, 8k resolution." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDX_7AJsGyPbhgDoIzukoMXGfAQLFvVasKGCnRTvOYIYzDrXJEMY2NjkB7a-SvLhyAz75GZnukc0PfqtqaRu2dvEEuNxX61dH_2T1vgLAK5-R4xx0MLdkth37JIXKnUHoGmN008mueMuc2i9BBfSuFAJIUuBFk-FQAIEnJi90KevF98XKiHhlWHz5QaK1NEz1UFIT0gRLvryhHZ1MGcADRy-rw4ZRXwqpqLRcFZIXY2QKvF0b4zZR5FHpFis_2zgXumWNHJ-3aLjyJV')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/40 to-transparent"></div>
+<div class="absolute bottom-0 p-md w-full">
+<span class="inline-block px-sm py-1 bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-wider rounded mb-1 backdrop-blur-sm">Legs</span>
+<h3 class="font-headline-md text-[18px] leading-tight text-on-surface">Barbell Squat</h3>
+</div>
+</div>
+<!-- Exercise Card 5 -->
+<div class="group relative aspect-[3/4] rounded-[24px] overflow-hidden cursor-pointer active:scale-[0.98] transition-transform" onclick="openModal('Dumbbell Curl', 'Biceps', 'Dumbbells', 'Hold dumbbells at sides. Curl weight up while rotating palms forward. Squeeze at top and slowly lower.')">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A close-up of a sculpted arm performing a bicep curl with a premium hexagonal dumbbell. The background is a soft-focus gym with elegant glass and obsidian surfaces. The lighting is cool and sophisticated, with a touch of purple ambient glow. Professional fitness magazine style, hyper-realistic textures." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBt-a9FYAlNKIYZ_6-rgW2YMDcqXRQu9o8qtCPjhc0JXMTEH6MLHB8hVUVMpu65zTKac8yQadKyqPF-qEPoRxb89Y4YwIXDeR1bwgBlK51yF6IkdjLxV9c1j6E5FATRH1IFh_y06yJcW0hKGX2I1R0_ik_u-0QtfFnGNnG0qpSQG5eXNkyBJ_blJdCiAepzeto8NsT1VtipFAK5mzSlP7gr-N-F2GVe5g_U0JxbRxxHhclwndzlpovION8C2ekYXAD94_LgWAtjsRKl')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/40 to-transparent"></div>
+<div class="absolute bottom-0 p-md w-full">
+<span class="inline-block px-sm py-1 bg-tertiary/20 text-tertiary text-[10px] font-bold uppercase tracking-wider rounded mb-1 backdrop-blur-sm">Biceps</span>
+<h3 class="font-headline-md text-[18px] leading-tight text-on-surface">Dumbbell Curl</h3>
+</div>
+</div>
+<!-- Exercise Card 6 -->
+<div class="group relative aspect-[3/4] rounded-[24px] overflow-hidden cursor-pointer active:scale-[0.98] transition-transform" onclick="openModal('Cable Pushdown', 'Triceps', 'Cable Machine', 'Attach bar to high pulley. Grip with palms down. Extend arms fully downward and slowly return to start.')">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="An athlete using a cable pulley machine for tricep pushdowns. The metallic cables and chrome attachments reflect the surrounding gym lights, which are a mix of deep blues and vibrant greens. The composition is clean and modern, highlighting the precision of the equipment and the athlete's form. High-end athletic facility aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB9UzOeuP2cbXH4DeTztBOPEb1V931nwiy454JG1_QPeRQAVOyecWRky3unbKxrtaCxkWetansWWPySQ32Pv-gsWjJN1ENmo3HDusXRKZOPbpuA5I0KqujA5an-qTUcjDPJclNx4tzw99pKFvvctlKE24J3n1MNMrjNOKi9emmr0i-QHem14ogOd0PcguoKCyo79uTSCo5K5oBoRfmfsx3vCWtcAMNxWoJCJqK_m9SauHzPq3uY1K171mkn_GSkbIfszk2T_x3YP3Ma')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/40 to-transparent"></div>
+<div class="absolute bottom-0 p-md w-full">
+<span class="inline-block px-sm py-1 bg-secondary/20 text-secondary text-[10px] font-bold uppercase tracking-wider rounded mb-1 backdrop-blur-sm">Triceps</span>
+<h3 class="font-headline-md text-[18px] leading-tight text-on-surface">Cable Pushdown</h3>
+</div>
+</div>
+</div>
+</main>
+<!-- Details Modal Overlay -->
+<div class="fixed inset-0 z-[60] bg-surface/90 backdrop-blur-xl hidden flex-col" id="exerciseModal">
+<div class="flex items-center justify-between px-container-margin py-lg border-b border-outline-variant/10">
+<button class="w-10 h-10 flex items-center justify-center rounded-full glass-card" onclick="closeModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+<h2 class="font-headline-md text-headline-md text-on-surface">Exercise Detail</h2>
+<div class="w-10"></div>
+</div>
+<div class="flex-grow overflow-y-auto p-container-margin modal-enter">
+<div class="rounded-[32px] overflow-hidden mb-lg aspect-video shadow-2xl relative">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A clear, instructional high-definition photo of a fitness professional demonstrating perfect form for a barbell exercise. The setting is a minimalist, modern fitness studio with bright but soft lighting that eliminates harsh shadows. The color scheme is professional slate and indigo. The focus is entirely on the biomechanics and form, provided in a sleek professional instructional style." id="modalImage" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCoZlxujZ-pV33kTx01mLStpMEe5xk27hIzDhfLKl1v4ZJsrVsEqb5yX_DICd53YdT9uqTaAYTyJaz6RXRkT562LIzTUaCnrF-mg2K-U3xolxMA1-YXoIJMpZLH-JvqgL3-HkqQ8F_59YVe5-M7ak5unU1oPsDyyA1NOZwoUCEfHl-SSbvRozr2neShYKtMi4eDZQbMJUgTrzU3dpgKq-1RaDG4PhB0cWdOXOXGfT2G9dE0SloVTPS_hgYqDrsItDBOXta9JPU3LN4O')"></div>
+</div>
+<div class="mb-xl">
+<h3 class="font-display-lg text-headline-lg text-primary mb-xs" id="modalTitle">Exercise Name</h3>
+<div class="inline-block px-md py-1 bg-primary/20 text-primary text-label-md rounded-full mb-lg" id="modalCategory">Category</div>
+<div class="grid grid-cols-2 gap-md mb-xl">
+<div class="glass-card p-md rounded-xl">
+<div class="flex items-center gap-sm text-on-surface-variant mb-xs">
+<span class="material-symbols-outlined text-[20px]">fitness_center</span>
+<span class="text-label-md">Equipment</span>
+</div>
+<p class="text-on-surface font-bold" id="modalEquipment">Equipment List</p>
+</div>
+<div class="glass-card p-md rounded-xl">
+<div class="flex items-center gap-sm text-on-surface-variant mb-xs">
+<span class="material-symbols-outlined text-[20px]">speed</span>
+<span class="text-label-md">Intensity</span>
+</div>
+<p class="text-on-surface font-bold">Advanced</p>
+</div>
+</div>
+<div class="mb-xl">
+<h4 class="font-headline-md text-[20px] text-on-surface mb-md">Form Guide</h4>
+<p class="text-on-surface-variant leading-relaxed" id="modalGuide">Instructional steps for the exercise will appear here.</p>
+</div>
+<button class="w-full h-14 rounded-2xl bg-gradient-to-r from-primary-container to-inverse-primary text-on-primary font-bold text-body-lg shadow-xl shadow-primary/20 active:scale-95 transition-transform flex items-center justify-center gap-md">
+<span class="material-symbols-outlined">add_circle</span>
+                    Add to Workout
+                </button>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-xs pt-sm pb-safe bg-surface/90 dark:bg-surface/90 backdrop-blur-xl rounded-t-xl shadow-2xl border-t border-outline-variant/10 z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed-dim transition-colors group" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed font-bold scale-110 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+<span class="font-label-md text-label-md">Workouts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed-dim transition-colors" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-label-md text-label-md">Progress</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed-dim transition-colors" href="#">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="font-label-md text-label-md">Nutrition</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed-dim transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        function openModal(title, category, equipment, guide) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalCategory').innerText = category;
+            document.getElementById('modalEquipment').innerText = equipment;
+            document.getElementById('modalGuide').innerText = guide;
+            
+            const modal = document.getElementById('exerciseModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('exerciseModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Search interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.grid > div');
+            cards.forEach(card => {
+                const title = card.querySelector('h3').innerText.toLowerCase();
+                if (title.includes(val)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body></html>

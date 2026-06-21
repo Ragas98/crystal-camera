@@ -1,22 +1,54 @@
 {
   "expo": {
-    "name": "temp_expo_app",
-    "slug": "temp_expo_app",
-    "version": "1.0.0",
+    "name": "FitTrack Pro",
+    "slug": "fittrack-pro",
+    "version": "2.4.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "tempexpoapp",
-    "userInterfaceStyle": "automatic",
+    "scheme": "fittrackpro",
+    "userInterfaceStyle": "dark",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "bundleIdentifier": "com.fittrackpro.app",
+      "icon": "./assets/expo.icon",
+      "supportsTablet": false,
+      "infoPlist": {
+        "CFBundleURLTypes": [
+          {
+            "CFBundleURLSchemes": ["fittrackpro"]
+          }
+        ],
+        "NSCameraUsageDescription": "FitTrack uses your camera to scan food barcodes and take progress photos.",
+        "NSPhotoLibraryUsageDescription": "FitTrack saves your progress photos to your library.",
+        "NSHealthShareUsageDescription": "FitTrack reads workout and body data from Apple Health.",
+        "NSHealthUpdateUsageDescription": "FitTrack writes workout sessions to Apple Health.",
+        "NSMotionUsageDescription": "FitTrack uses motion data to count steps during cardio sessions."
+      }
     },
     "android": {
+      "package": "com.fittrackpro.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#030B14",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "fittrackpro",
+              "host": "auth"
+            },
+            {
+              "scheme": "fittrackpro",
+              "host": "dashboard"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -28,17 +60,36 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#030B14",
           "android": {
             "image": "./assets/images/splash-icon.png",
             "imageWidth": 76
           }
         }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "node_modules/@expo-google-fonts/inter/Inter_400Regular.ttf",
+            "node_modules/@expo-google-fonts/inter/Inter_500Medium.ttf",
+            "node_modules/@expo-google-fonts/inter/Inter_600SemiBold.ttf",
+            "node_modules/@expo-google-fonts/inter/Inter_700Bold.ttf"
+          ]
+        }
+      ],
+      [
+        "expo-secure-store"
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "YOUR_EAS_PROJECT_ID"
+      }
     }
   }
 }

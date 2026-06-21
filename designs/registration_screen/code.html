@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Register | FitTrack Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #051424;
+            color: #d4e4fa;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .inner-glow {
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+        }
+        input:focus {
+            outline: none;
+            border-color: #4f46e5 !important;
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+        }
+        .step-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#ffb95f",
+                        "on-secondary-fixed-variant": "#005321",
+                        "on-surface-variant": "#c7c4d8",
+                        "secondary": "#4ae176",
+                        "surface-container": "#122131",
+                        "surface-container-highest": "#273647",
+                        "on-secondary-fixed": "#002109",
+                        "primary": "#c3c0ff",
+                        "on-primary-fixed": "#0f0069",
+                        "primary-fixed": "#e2dfff",
+                        "on-tertiary-container": "#ffd4a4",
+                        "inverse-surface": "#d4e4fa",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "tertiary-fixed": "#ffddb8",
+                        "tertiary-container": "#885500",
+                        "surface-container-low": "#0d1c2d",
+                        "surface-dim": "#051424",
+                        "surface-variant": "#273647",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-tint": "#c3c0ff",
+                        "on-secondary": "#003915",
+                        "outline": "#918fa1",
+                        "on-primary": "#1d00a5",
+                        "primary-container": "#4f46e5",
+                        "inverse-on-surface": "#233143",
+                        "surface-container-lowest": "#010f1f",
+                        "secondary-fixed": "#6bff8f",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "outline-variant": "#464555",
+                        "surface": "#051424",
+                        "error": "#ffb4ab",
+                        "on-secondary-container": "#004119",
+                        "on-primary-container": "#dad7ff",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "inverse-primary": "#4d44e3",
+                        "on-surface": "#d4e4fa",
+                        "background": "#051424",
+                        "on-error-container": "#ffdad6",
+                        "on-error": "#690005",
+                        "secondary-container": "#00b954",
+                        "surface-bright": "#2c3a4c",
+                        "on-tertiary": "#472a00",
+                        "secondary-fixed-dim": "#4ae176",
+                        "on-background": "#d4e4fa",
+                        "surface-container-high": "#1c2b3c"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sm": "8px",
+                        "base": "8px",
+                        "2xl": "48px",
+                        "gutter": "12px",
+                        "xl": "32px",
+                        "container-margin": "20px",
+                        "lg": "24px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+<!-- Hero Background Animation -->
+<div class="fixed inset-0 -z-10 opacity-30">
+
+</div>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col items-center justify-center px-container-margin py-2xl relative">
+<!-- Registration Card -->
+<div class="w-full max-w-md glass-card rounded-[24px] p-lg shadow-2xl relative overflow-hidden">
+<!-- Branding/Header -->
+<div class="mb-xl text-center">
+<div class="inline-flex items-center justify-center w-14 h-14 bg-primary-container rounded-xl mb-md inner-glow">
+<span class="material-symbols-outlined text-on-primary-container text-[32px]">fitness_center</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-xs">Create Account</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Start your peak performance journey</p>
+</div>
+<!-- Multi-step Form Container -->
+<form class="space-y-lg" id="registrationForm">
+<!-- Step 1: Basic Info -->
+<div class="step-transition" id="step-1">
+<div class="space-y-md">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest ml-1">Full Name</label>
+<input class="w-full h-12 px-md rounded-xl bg-surface-container/50 border-1.5 border-outline-variant text-on-surface placeholder:text-on-surface-variant/50 transition-all" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest ml-1">Email Address</label>
+<input class="w-full h-12 px-md rounded-xl bg-surface-container/50 border-1.5 border-outline-variant text-on-surface placeholder:text-on-surface-variant/50 transition-all" placeholder="john@example.com" type="email"/>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest ml-1">Password</label>
+<input class="w-full h-12 px-md rounded-xl bg-surface-container/50 border-1.5 border-outline-variant text-on-surface placeholder:text-on-surface-variant/50 transition-all" placeholder="••••••••" type="password"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest ml-1">Confirm</label>
+<input class="w-full h-12 px-md rounded-xl bg-surface-container/50 border-1.5 border-outline-variant text-on-surface placeholder:text-on-surface-variant/50 transition-all" placeholder="••••••••" type="password"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 2: Physical Metrics (Hidden Initially) -->
+<div class="hidden step-transition" id="step-2">
+<div class="space-y-lg">
+<!-- Gender Selection -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest block text-center">Gender</label>
+<div class="flex gap-sm justify-center">
+<button class="gender-pill px-lg py-sm rounded-full bg-surface-container-highest/50 border border-outline-variant text-on-surface font-label-md hover:bg-primary-container transition-all" onclick="toggleGender(this)" type="button">Male</button>
+<button class="gender-pill px-lg py-sm rounded-full bg-surface-container-highest/50 border border-outline-variant text-on-surface font-label-md hover:bg-primary-container transition-all" onclick="toggleGender(this)" type="button">Female</button>
+<button class="gender-pill px-lg py-sm rounded-full bg-surface-container-highest/50 border border-outline-variant text-on-surface font-label-md hover:bg-primary-container transition-all" onclick="toggleGender(this)" type="button">Other</button>
+</div>
+</div>
+<!-- Height & Weight Steppers -->
+<div class="grid grid-cols-2 gap-lg">
+<div class="space-y-sm text-center">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Weight (kg)</label>
+<div class="flex items-center justify-between bg-surface-container-low rounded-xl p-xs border border-outline-variant">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container-highest transition-colors" onclick="adjust('weight', -1)" type="button">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<span class="font-headline-md text-on-surface" id="weight-val">75</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container-highest transition-colors" onclick="adjust('weight', 1)" type="button">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<div class="space-y-sm text-center">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Height (cm)</label>
+<div class="flex items-center justify-between bg-surface-container-low rounded-xl p-xs border border-outline-variant">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container-highest transition-colors" onclick="adjust('height', -1)" type="button">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<span class="font-headline-md text-on-surface" id="height-val">180</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-container-highest transition-colors" onclick="adjust('height', 1)" type="button">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Fitness Goal -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest block text-center">Primary Goal</label>
+<div class="grid grid-cols-3 gap-sm">
+<div class="goal-card cursor-pointer p-sm rounded-xl bg-surface-container-low border border-outline-variant text-center transition-all hover:border-primary" onclick="selectGoal(this)">
+<span class="material-symbols-outlined text-primary mb-xs">fitness_center</span>
+<span class="block text-[10px] font-bold uppercase leading-tight">Build Muscle</span>
+</div>
+<div class="goal-card cursor-pointer p-sm rounded-xl bg-surface-container-low border border-outline-variant text-center transition-all hover:border-primary" onclick="selectGoal(this)">
+<span class="material-symbols-outlined text-primary mb-xs">local_fire_department</span>
+<span class="block text-[10px] font-bold uppercase leading-tight">Lose Weight</span>
+</div>
+<div class="goal-card cursor-pointer p-sm rounded-xl bg-surface-container-low border border-outline-variant text-center transition-all hover:border-primary" onclick="selectGoal(this)">
+<span class="material-symbols-outlined text-primary mb-xs">favorite</span>
+<span class="block text-[10px] font-bold uppercase leading-tight">Stay Fit</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer CTAs -->
+<div class="pt-lg border-t border-outline-variant/30">
+<button class="w-full h-14 bg-gradient-to-r from-primary-container to-[#7C3AED] text-on-primary-container font-headline-md rounded-xl inner-glow flex items-center justify-center gap-sm active:scale-95 transition-all shadow-lg shadow-primary-container/20" id="mainBtn" onclick="nextStep()" type="button">
+<span>Continue</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="text-center mt-md font-label-md text-on-surface-variant">
+                        Already have an account? <a class="text-primary hover:underline" href="#">Log In</a>
+</p>
+</div>
+</form>
+<!-- Progress Indicator -->
+<div class="mt-lg flex justify-center gap-xs">
+<div class="h-1.5 w-8 rounded-full bg-primary transition-all" id="dot-1"></div>
+<div class="h-1.5 w-4 rounded-full bg-outline-variant transition-all" id="dot-2"></div>
+</div>
+</div>
+<!-- Decorative elements -->
+<div class="absolute top-1/4 -right-20 w-64 h-64 bg-primary/10 blur-[100px] rounded-full"></div>
+<div class="absolute bottom-1/4 -left-20 w-64 h-64 bg-secondary/10 blur-[100px] rounded-full"></div>
+</main>
+<script>
+        let currentStep = 1;
+
+        function nextStep() {
+            const step1 = document.getElementById('step-1');
+            const step2 = document.getElementById('step-2');
+            const mainBtn = document.getElementById('mainBtn');
+            const dot1 = document.getElementById('dot-1');
+            const dot2 = document.getElementById('dot-2');
+
+            if (currentStep === 1) {
+                step1.classList.add('hidden');
+                step2.classList.remove('hidden');
+                mainBtn.innerHTML = '<span>Create Account</span> <span class="material-symbols-outlined">check_circle</span>';
+                dot1.classList.replace('w-8', 'w-4');
+                dot1.classList.replace('bg-primary', 'bg-outline-variant');
+                dot2.classList.replace('w-4', 'w-8');
+                dot2.classList.replace('bg-outline-variant', 'bg-primary');
+                currentStep = 2;
+            } else {
+                // Final submission logic
+                mainBtn.innerHTML = '<span>Processing...</span>';
+                mainBtn.classList.add('opacity-50', 'pointer-events-none');
+                setTimeout(() => {
+                    alert('Registration Successful! Welcome to FitTrack Pro.');
+                }, 1000);
+            }
+        }
+
+        function adjust(metric, amount) {
+            const el = document.getElementById(metric + '-val');
+            let val = parseInt(el.innerText);
+            val += amount;
+            el.innerText = val;
+        }
+
+        function toggleGender(btn) {
+            document.querySelectorAll('.gender-pill').forEach(b => {
+                b.classList.remove('bg-primary-container', 'text-on-primary-container');
+                b.classList.add('bg-surface-container-highest/50');
+            });
+            btn.classList.remove('bg-surface-container-highest/50');
+            btn.classList.add('bg-primary-container', 'text-on-primary-container');
+        }
+
+        function selectGoal(card) {
+            document.querySelectorAll('.goal-card').forEach(c => {
+                c.classList.remove('border-primary', 'bg-surface-container-highest/80');
+                c.classList.add('bg-surface-container-low');
+            });
+            card.classList.remove('bg-surface-container-low');
+            card.classList.add('border-primary', 'bg-surface-container-highest/80');
+        }
+    </script>
+</body></html>

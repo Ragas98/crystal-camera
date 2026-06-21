@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FitTrack Pro - Splash</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#ffb95f",
+                    "on-secondary-fixed-variant": "#005321",
+                    "on-surface-variant": "#c7c4d8",
+                    "secondary": "#4ae176",
+                    "surface-container": "#122131",
+                    "surface-container-highest": "#273647",
+                    "on-secondary-fixed": "#002109",
+                    "primary": "#c3c0ff",
+                    "on-primary-fixed": "#0f0069",
+                    "primary-fixed": "#e2dfff",
+                    "on-tertiary-container": "#ffd4a4",
+                    "inverse-surface": "#d4e4fa",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "tertiary-fixed": "#ffddb8",
+                    "tertiary-container": "#885500",
+                    "surface-container-low": "#0d1c2d",
+                    "surface-dim": "#051424",
+                    "surface-variant": "#273647",
+                    "on-tertiary-fixed": "#2a1700",
+                    "surface-tint": "#c3c0ff",
+                    "on-secondary": "#003915",
+                    "outline": "#918fa1",
+                    "on-primary": "#1d00a5",
+                    "primary-container": "#4f46e5",
+                    "inverse-on-surface": "#233143",
+                    "surface-container-lowest": "#010f1f",
+                    "secondary-fixed": "#6bff8f",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "outline-variant": "#464555",
+                    "surface": "#051424",
+                    "error": "#ffb4ab",
+                    "on-secondary-container": "#004119",
+                    "on-primary-container": "#dad7ff",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "error-container": "#93000a",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "inverse-primary": "#4d44e3",
+                    "on-surface": "#d4e4fa",
+                    "background": "#051424",
+                    "on-error-container": "#ffdad6",
+                    "on-error": "#690005",
+                    "secondary-container": "#00b954",
+                    "surface-bright": "#2c3a4c",
+                    "on-tertiary": "#472a00",
+                    "secondary-fixed-dim": "#4ae176",
+                    "on-background": "#d4e4fa",
+                    "surface-container-high": "#1c2b3c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "sm": "8px",
+                    "base": "8px",
+                    "2xl": "48px",
+                    "gutter": "12px",
+                    "xl": "32px",
+                    "container-margin": "20px",
+                    "lg": "24px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "stats-num": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "stats-num": ["24px", {"lineHeight": "24px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.1; }
+            100% { transform: scale(0.8); opacity: 0.5; }
+        }
+
+        .shimmer-bar {
+            background: linear-gradient(90deg, transparent, rgba(195, 192, 255, 0.2), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2.5s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .kinetic-pulse {
+            animation: kinetic 1.5s infinite ease-in-out;
+        }
+
+        @keyframes kinetic {
+            0%, 100% { transform: scaleY(0.6) translateY(0); }
+            50% { transform: scaleY(1.2) translateY(-2px); }
+        }
+
+        .fade-up {
+            animation: fadeUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center justify-center overflow-hidden">
+<!-- Background Layer with Geometric Pattern -->
+<div class="fixed inset-0 z-0 opacity-10 pointer-events-none overflow-hidden">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary-container/20 via-transparent to-transparent"></div>
+<!-- Abstract Fitness Pattern (Simulated with Background Gradients and Shapes) -->
+<div class="absolute top-[-10%] right-[-10%] w-[60%] h-[60%] bg-surface-container rotate-12 rounded-[48px] opacity-40"></div>
+<div class="absolute bottom-[-15%] left-[-5%] w-[50%] h-[50%] border-[2px] border-outline-variant rotate-[-15deg] rounded-full opacity-20"></div>
+<!-- Background Asset -->
+<div class="absolute inset-0 flex items-center justify-center mix-blend-overlay">
+<div class="w-full h-full opacity-30" data-alt="A subtle, dark, fitness-themed abstract background pattern featuring faint silhouettes of high-performance athletes in motion. The aesthetic is professional and minimalist, using a deep obsidian and slate blue palette with high-contrast geometric lines that suggest speed and precision. Soft indigo glows pulse from the corners, creating a sense of dynamic energy and focus in a premium gym environment." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCwi5R4iJkyNO5q8pP9-Q37uSkvjku8yfK-bkPgbXGZCVzqwE53JLb8Evvi4q14Cs9yW1fQHG5WBUK49t5bniEEVt_dhAl0tFkT-AEiAmjp9zd6SSJZEDgAp6j3aBmFWdTZ4rL_ng9FN3p8KP9-1oqcQWpo0di4n3P8-_ur8PFmyFQ-HBgRdNHyzQb7FOF7HApnEJWiqpsouCSVpvl36OSASNk6LSELvQ8cWLqHjL6ZfZSVPpqmntl1LO6kOAR3ISaP46VL1tqhQwzE')"></div>
+</div>
+</div>
+<!-- Main Content Container -->
+<main class="relative z-10 flex flex-col items-center justify-center px-container-margin text-center">
+<!-- Kinetic Pulse Icon & Logo Container -->
+<div class="mb-lg fade-up">
+<div class="relative flex items-center justify-center">
+<!-- Pulse Rings -->
+<div class="absolute w-32 h-32 rounded-full border border-primary/20 pulse-ring"></div>
+<div class="absolute w-40 h-40 rounded-full border border-primary/10 pulse-ring" style="animation-delay: 0.5s;"></div>
+<!-- Center Icon -->
+<div class="bg-primary-container p-md rounded-xl shadow-2xl relative z-20 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[48px] kinetic-pulse" data-icon="auto_activity_tracker">auto_activity_zone</span>
+</div>
+</div>
+</div>
+<!-- Wordmark Section -->
+<div class="fade-up delay-1 mb-xl">
+<h1 class="font-display-lg text-display-lg text-primary-fixed mb-xs tracking-tighter">
+                FitTrack Pro
+            </h1>
+<p class="font-label-md text-label-md text-on-surface-variant tracking-[0.2em] uppercase">
+                Peak Performance Awaits
+            </p>
+</div>
+<!-- Loading State -->
+<div class="fade-up delay-2 flex flex-col items-center w-full max-w-[280px]">
+<!-- Shimmering Line Loader -->
+<div class="w-full h-[2px] bg-surface-container-highest rounded-full overflow-hidden mb-lg">
+<div class="h-full w-1/2 shimmer-bar rounded-full"></div>
+</div>
+<!-- Tagline -->
+<p class="font-body-md text-body-md text-on-surface opacity-80 italic">
+                "Your journey starts here."
+            </p>
+</div>
+</main>
+<!-- Subtle Footer Branding / Version -->
+<footer class="fixed bottom-xl left-0 w-full text-center z-10 fade-up delay-2 opacity-40">
+<span class="font-label-md text-label-md text-outline">v2.4.0 • SECURE ENCRYPTED DATA</span>
+</footer>
+<!-- Micro-interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simulate a transition to the next screen after a delay
+            // This is purely for visual presentation
+            console.log('FitTrack Pro Initialized...');
+            
+            // Interaction to simulate "Tap to Start" or generic entrance
+            document.body.addEventListener('click', () => {
+                const main = document.querySelector('main');
+                main.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                main.style.transform = 'scale(0.95)';
+                main.style.opacity = '0';
+                
+                setTimeout(() => {
+                    // In a real app, this would route to login/dashboard
+                    location.reload(); 
+                }, 800);
+            });
+        });
+    </script>
+</body></html>

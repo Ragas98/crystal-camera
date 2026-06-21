@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Profile - FitTrack Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .stats-gradient {
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+        }
+        body {
+            background-color: #051424;
+            color: #d4e4fa;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#ffb95f",
+                    "on-secondary-fixed-variant": "#005321",
+                    "on-surface-variant": "#c7c4d8",
+                    "secondary": "#4ae176",
+                    "surface-container": "#122131",
+                    "surface-container-highest": "#273647",
+                    "on-secondary-fixed": "#002109",
+                    "primary": "#c3c0ff",
+                    "on-primary-fixed": "#0f0069",
+                    "primary-fixed": "#e2dfff",
+                    "on-tertiary-container": "#ffd4a4",
+                    "inverse-surface": "#d4e4fa",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "tertiary-fixed": "#ffddb8",
+                    "tertiary-container": "#885500",
+                    "surface-container-low": "#0d1c2d",
+                    "surface-dim": "#051424",
+                    "surface-variant": "#273647",
+                    "on-tertiary-fixed": "#2a1700",
+                    "surface-tint": "#c3c0ff",
+                    "on-secondary": "#003915",
+                    "outline": "#918fa1",
+                    "on-primary": "#1d00a5",
+                    "primary-container": "#4f46e5",
+                    "inverse-on-surface": "#233143",
+                    "surface-container-lowest": "#010f1f",
+                    "secondary-fixed": "#6bff8f",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "outline-variant": "#464555",
+                    "surface": "#051424",
+                    "error": "#ffb4ab",
+                    "on-secondary-container": "#004119",
+                    "on-primary-container": "#dad7ff",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "error-container": "#93000a",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "inverse-primary": "#4d44e3",
+                    "on-surface": "#d4e4fa",
+                    "background": "#051424",
+                    "on-error-container": "#ffdad6",
+                    "on-error": "#690005",
+                    "secondary-container": "#00b954",
+                    "surface-bright": "#2c3a4c",
+                    "on-tertiary": "#472a00",
+                    "secondary-fixed-dim": "#4ae176",
+                    "on-background": "#d4e4fa",
+                    "surface-container-high": "#1c2b3c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "sm": "8px",
+                    "base": "8px",
+                    "2xl": "48px",
+                    "gutter": "12px",
+                    "xl": "32px",
+                    "container-margin": "20px",
+                    "lg": "24px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "stats-num": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "stats-num": ["24px", {"lineHeight": "24px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md bg-surface-container-low/50 border-b border-outline-variant/20 flex justify-between items-center px-container-margin py-sm">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary">
+<img class="w-full h-full object-cover" data-alt="A professional studio headshot of a fit athletic man in his late 20s with a confident smile, wearing premium charcoal workout gear. The lighting is dramatic and high-contrast, characteristic of a high-end fitness brand, with a deep blue and slate background that aligns with the app's professional obsidian color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCCOg2ulN-DTFZGjpMxNAmFd10tU5oxLIdo4HyJV9iuKdLo1ElQYZgFpIn425fdyb74t-Sg0IvyNuMALyahDRFRM1PieBAMgUNUmi7nslIDJjTWpJgdOrea2Vt9IzqGgXcAIPjIA1EX4nHmlrXJj3LVmMGcqT2SNLw9bvp-Aw5cIe9eFMaU3RmSvOd9H9-szCmdSSrDsPzttPrhvA_kr9mpfG3NxoaOaWBwCn6w35lm_8SFsFt23b5MGH2B_HcD9Nv5vEExfS0wCpg"/>
+</div>
+<h1 class="font-display-lg text-headline-md-mobile tracking-tighter text-primary dark:text-primary-fixed">FitTrack Pro</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-highest/50 transition-colors">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 mt-20 mb-24 px-container-margin space-y-lg">
+<!-- Profile Header Section -->
+<section class="glass-card rounded-[24px] p-lg flex flex-col items-center text-center space-y-md">
+<div class="relative">
+<div class="w-24 h-24 rounded-full overflow-hidden border-4 border-primary-container p-sm">
+<img class="w-full h-full object-cover rounded-full" data-alt="A macro close-up of a high-performance athlete's face, sweat glinting under dramatic gym lighting. The scene uses deep blues and vibrant purple highlights to match the app's primary color scheme. The overall vibe is focused, intense, and disciplined, emphasizing professional athletic progress." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUg2kyGeI2Fy28HEaJiEdpKFRhplgZAt-wfMLNcOentDA0FW-QfEHWexIO-5maXtTSpNkBEIsSTeUXfFQlnYvhbziN_fSa_N9h_BFU3vo1uq46cDrM62dpQ--ozkzVkVtc8HVdi-UB-uXHiBcJQekggKzSEUcCALgIXvUlmEUaMQGrYwwU2AazdpsYYxOdmD8x0O_ZPjJ1Oii7cGNWpAV4KyBZvNCKRLNOP4KpR06WSFirpqiwEQhd_K0Zbf4MkeHGbdaUh7Yl-JtS"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-secondary w-6 h-6 rounded-full border-4 border-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-on-secondary font-bold">check</span>
+</div>
+</div>
+<div class="space-y-xs">
+<h2 class="font-headline-md text-on-surface">Alex Johnson</h2>
+<span class="inline-block px-md py-xs bg-primary-container/20 text-primary border border-primary/30 rounded-full font-label-md text-label-md">Goal: Muscle Gain</span>
+</div>
+</section>
+<!-- Quick Stats Row -->
+<section class="grid grid-cols-3 gap-sm">
+<div class="glass-card rounded-[24px] p-md flex flex-col items-center justify-center space-y-xs text-center border-b-2 border-primary">
+<span class="font-label-md text-label-md text-on-surface-variant">Weight</span>
+<span class="font-stats-num text-stats-num text-primary">82<span class="text-label-md font-normal ml-1">kg</span></span>
+</div>
+<div class="glass-card rounded-[24px] p-md flex flex-col items-center justify-center space-y-xs text-center border-b-2 border-secondary">
+<span class="font-label-md text-label-md text-on-surface-variant">Height</span>
+<span class="font-stats-num text-stats-num text-secondary">185<span class="text-label-md font-normal ml-1">cm</span></span>
+</div>
+<div class="glass-card rounded-[24px] p-md flex flex-col items-center justify-center space-y-xs text-center border-b-2 border-tertiary">
+<span class="font-label-md text-label-md text-on-surface-variant">BMI</span>
+<span class="font-stats-num text-stats-num text-tertiary">24.0</span>
+</div>
+</section>
+<!-- Achievements Grid (Bento Style) -->
+<section class="space-y-md">
+<div class="flex justify-between items-end">
+<h3 class="font-headline-md text-headline-md-mobile text-on-surface">Achievements</h3>
+<button class="text-primary font-label-md text-label-md hover:underline">View All</button>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div class="glass-card rounded-[24px] p-md flex flex-col items-center justify-center space-y-sm text-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface">7 Day Streak</p>
+</div>
+<div class="glass-card rounded-[24px] p-md flex flex-col items-center justify-center space-y-sm text-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface">100k Calories</p>
+</div>
+<div class="glass-card rounded-[24px] p-md flex flex-col items-center justify-center space-y-sm text-center col-span-2 relative overflow-hidden group">
+<div class="absolute inset-0 bg-tertiary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="w-12 h-12 rounded-full bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-3xl" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface">First Workout Completed</p>
+</div>
+</div>
+</section>
+<!-- List Menu -->
+<nav class="glass-card rounded-[24px] overflow-hidden">
+<ul class="divide-y divide-outline-variant/20">
+<li class="flex items-center justify-between p-md hover:bg-surface-container-highest/50 transition-colors cursor-pointer group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">assignment</span>
+<span class="font-body-md text-body-md text-on-surface">My Plans</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</li>
+<li class="flex items-center justify-between p-md hover:bg-surface-container-highest/50 transition-colors cursor-pointer group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">favorite</span>
+<span class="font-body-md text-body-md text-on-surface">Favorite Exercises</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</li>
+<li class="flex items-center justify-between p-md hover:bg-surface-container-highest/50 transition-colors cursor-pointer group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">notifications_active</span>
+<span class="font-body-md text-body-md text-on-surface">Notifications</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</li>
+<li class="flex items-center justify-between p-md hover:bg-surface-container-highest/50 transition-colors cursor-pointer group">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">help</span>
+<span class="font-body-md text-body-md text-on-surface">Support</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</li>
+</ul>
+</nav>
+<!-- Logout Button -->
+<button class="w-full flex items-center justify-center gap-sm p-md glass-card rounded-[24px] border border-error/20 text-error hover:bg-error/10 transition-all active:scale-95 mb-12">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</button>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface/90 dark:bg-surface/90 backdrop-blur-xl bg-surface-container-highest/30 border-t border-outline-variant/10 shadow-2xl flex justify-around items-center px-xs pt-sm pb-safe h-20">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed-dim transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed-dim transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">fitness_center</span>
+<span class="font-label-md text-label-md">Workouts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed-dim transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">insights</span>
+<span class="font-label-md text-label-md">Progress</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed-dim transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">restaurant</span>
+<span class="font-label-md text-label-md">Nutrition</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed font-bold scale-110 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interactions for a premium feel
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.style.transform = 'scale(0.98)';
+                card.style.transition = 'transform 0.2s cubic-bezier(0.4, 0, 0.2, 1)';
+            });
+            card.addEventListener('touchend', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>
